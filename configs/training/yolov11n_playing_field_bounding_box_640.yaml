@@ -1,0 +1,23 @@
+mode: train
+data: D:\_Datensaetze\playing_field_dataset\dataset.yaml
+model: C:\Users\chris\foosball-statistics\weights\yolov11n_imgsz640_Topview.pt
+imgsz: 640
+batch: -1
+fraction: 1.0
+epochs: 150
+hsv_h: 0.0075 # 0.0 - 1.0, default: 0.015
+hsv_s: 0.7 # 0.0 - 1.0, default: 0.7
+hsv_v: 0.4 # 0.0 - 1.0, default: 0.4
+translate: 0.05 # 0.0 - 0.1, default: 0.1
+scale: 0.1 # >= 0.0, default: 0.5
+fliplr: 0.5 # 0.0 - 1.0, default: 0.5
+mosaic: 0.0 # 0.0 - 1.0, default: 1.0
+erasing: 0.0 # 0.0 - 0.9, default: 0.4
+auto_augment: 'randaugment' # 'randaugment', 'autoaugment', 'augmix', None: default: 'randaugment'
+degrees: 2.0 # 0.0 to 180, default: 0.0
+shear: 3.0 #-180 to +180, default: 0.0
+perspective: 0.00005 # 0.0 - 0.001, default: 0.0
+flipud: 0.0 # 0.0 - 1.0, default: 0.0
+bgr: 0.0 # 0.0 - 1.0, default: 0.0
+mixup: 0.0 # 0.0 - 1.0, default: 0.0
+cutmix: 0.0 # 0.0 -1.0, default: 0.0

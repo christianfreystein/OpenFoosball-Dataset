@@ -1,0 +1,14 @@
+# Model weights
+weights/*.pt
+weights/*.pth
+!weights/.gitkeep
+
+# Dataset files
+data/*
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/

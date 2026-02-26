@@ -1,0 +1,13 @@
+input_video_path: path/to/your/input_video.mp4
+output_video_path: path/to/your/output_video.mp4
+yolo_model_path: weights/yolov26n_40_epochs.pt
+prediction_confidence: 0.25
+crop_mode: playing_field_yolo
+playing_field_model_path: weights/yolo11n_playing_field_area.pt
+playing_field_class_id: 0
+playing_field_confidence: 0.25
+playing_field_tolerance: 0.10
+playing_field_make_square: true
+playing_field_refresh_every_n_frames: 50
+draw_crop_box: true
+json_output_path: path/to/your/output_detections.json

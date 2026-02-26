@@ -1,0 +1,90 @@
+# ==========================================
+# OpenFoosball Dataset Architect Recipe
+# ==========================================
+project_name: "OpenFoosball-Puppets-v1"
+seed: 42
+target_size: [640, 640]
+
+input_dir: "C:/Users/chris/repositories/OpenFoosball-Dataset/data/raw/OpenFoosball-Puppets-Raw"
+output_dir: "C:/Users/chris/repositories/OpenFoosball-Dataset/data/processed/OpenFoosball-Puppets-Yolo"
+
+# --- SPLITS ---
+# Set split_file to a path to reuse an existing split.json, or null for dynamic splitting.
+split_file: null
+split_ratios:
+  train: 0.7
+  val: 0.2
+  test: 0.1
+
+# --- CLASSES ---
+# Original class IDs and names (from the raw dataset's obj.names)
+original_classes:
+  0: "ball"
+  1: "puppet"
+  2: "adjusting ring"
+
+# New class IDs and names for the output dataset
+new_classes:
+  0: "ball"
+  1: "puppet"
+  2: "adjusting ring"
+
+# Mapping from original class ID to new class ID
+class_mapping:
+  0: 0
+  1: 1
+  2: 2
+
+# Original class IDs to exclude entirely (frames with ONLY these labels are discarded)
+exclude_classes: []
+
+# --- BACKGROUND (NEGATIVE SAMPLES) ---
+# Empty-label frames to include (reduces false positives)
+# count: how many background frames to add
+# method: "random", "strided", or "class-balanced" (equal from all folders)
+background:
+  count: 0
+  method: "class-balanced"
+
+# --- CROP ---
+crop:
+  method: "playing_field_yolo"   # Options: "playing_field_yolo", "fixed_margin", "none"
+  playing_field_model_path: "C:/Users/chris/foosball-statistics/weights/yolo11n_playing_field_area.pt"
+  playing_field_class_id: 0
+  playing_field_confidence: 0.75
+  playing_field_tolerance: 0.20
+  playing_field_make_square: true
+  # fixed_margin: [0.05, 0.05, 0.05, 0.05]  # [top, bottom, left, right] — only used with "fixed_margin"
+
+# --- SAMPLING ---
+# Per-folder sampling rules. Folders not listed here default to "all" with method "random".
+# count: integer or "all"
+# method: "random", "strided", or "class-balanced"
+sampling:
+  Hard_Cases_Collection:
+    count: "all"
+    method: "random"
+  Fast_Motion_Streak:
+    count: "all"
+    method: "random"
+  Singles_Final_Garlando_Leonhart:
+    count: "all"
+    method: "random"
+  Kixx_Leonhart_Match:
+    count: "all"
+    method: "random"
+  Topview_Leonhart_Private_Setup:
+    count: "all"
+    method: "strided"
+  TischKickTV_Leonhart_Highlights:
+    count: "all"
+    method: "random"
+  High_Diversity_Collection:
+    count: "all"
+    method: "random"
+  Dynamic_Angle_Tornado_Bonzini:
+    count: "all"
+    method: "random"
+  Topview_Leonhart_Championship:
+    count: "all"
+    method: "random"

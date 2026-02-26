@@ -1,0 +1,18 @@
+input_dir: C:/Users/chris/repositories/OpenFoosball-Dataset/data/processed/OpenFoosball-Balls-Test-playing_field_yolo_v3/images/train
+output_dir: C:/Users/chris/repositories/OpenFoosball-Dataset/data/processed/OpenFoosball-Balls-Test-playing_field_yolo_v3/output_images_train
+yolo_model_path: weights/yolov26n_40_epochs.pt
+prediction_confidence: 0.75
+crop_mode: fixed_margin
+fixed_margin_left_pct: 0.0
+fixed_margin_right_pct: 0.0
+fixed_margin_top_pct: 0.0
+fixed_margin_bottom_pct: 0.0
+# playing_field_model_path: weights/yolo11n_playing_field_area.pt
+# playing_field_class_id: 0
+# playing_field_confidence: 0.75
+# playing_field_tolerance: 0.20
+# playing_field_make_square: true
+# playing_field_refresh_every_n_frames: 50
+visualization_backend: ultralytics
+draw_crop_box: False
+export_yolo_labels: true
