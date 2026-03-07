@@ -12,9 +12,9 @@ output_dir: "C:/Users/chris/repositories/OpenFoosball-Dataset/data/processed/Ope
 # Set split_file to a path to reuse an existing split.json, or null for dynamic splitting.
 split_file: null
 split_ratios:
-  train: 0.7
+  train: 0.8
   val: 0.2
-  test: 0.1
+  test: 0.0
 
 # --- CLASSES ---
 # Original class IDs and names (from the raw dataset's obj.names)
@@ -67,12 +67,9 @@ sampling:
   Topview_Leonhart_Championship:
     count: "all"
     method: "random"
-  High_Diversity_from_Nikolai:
+  Kickerfreude_Berlin:
+    count: 50
+    method: "random"
+  High_Diversity_Collection_Playing_Field:
     count: "all"
-    method: "random"
-  Kickerfreunde_Berlin_Leonhart:
-    count: 0
-    method: "random"
-  Unsorted_Images:
-    count: 4000
     method: "random"

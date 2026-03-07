@@ -1,6 +1,8 @@
 # OpenFoosball-Dataset
 
-A large-scale computer vision dataset and toolkit for **object detection** and **tracking** in the game of foosball (table soccer). The project provides annotated image datasets, YOLO-based training and inference pipelines, and an offline ball tracker — everything needed to detect balls, puppets, and playing fields in foosball footage and compute downstream statistics.
+A large-scale computer vision dataset and toolkit for **object detection** in the game of foosball (table soccer). The project provides annotated image datasets, YOLO-based training and inference pipelines, and demo inference scripts — everything needed to detect balls, puppets, and playing fields in foosball footage.
+
+> **Looking for tracking & analytics?** See [OpenFoosball-Analytics](https://github.com/christianfreystein/OpenFoosball-Analytics) for the offline ball tracker, GPU-accelerated annotation, and match statistics pipeline.
 
 <!-- TODO: Embed or link demo videos here once hosted -->
 <!-- Ball Tracking Demo: videos/SiMo_yolov11n_Slow_and_Fast_Ball_Detection_Tracked.mp4 -->
@@ -15,7 +17,8 @@ A large-scale computer vision dataset and toolkit for **object detection** and *
 - **DatasetArchitect** pipeline to build clean, split, and cropped training sets from raw annotations
 - **Ultralytics-based YOLO training configs** with tuned augmentation parameters ready to use
 - **Inference pipelines** for images and videos with automatic playing field cropping
-- **Offline single-object ball tracker** specialized for foosball match videos, with Kalman filter prediction and re-identification across occlusions
+
+> Tracking, GPU annotation, and match statistics have moved to [OpenFoosball-Analytics](https://github.com/christianfreystein/OpenFoosball-Analytics).
 
 ---
 
@@ -77,13 +80,7 @@ Both produce annotated outputs with bounding boxes and optional playing field cr
 
 ### 5. Track the Ball
 
-After video inference with `json_output_path` set, run the offline tracker:
-
-```bash
-python scripts/run_offline_tracking_visualization.py --config configs/tracking/offline_tracking.yaml
-```
-
-Produces a video with color-coded tracks, trail lines, and a tracked JSON for downstream analysis. See [docs/tracking.md](docs/tracking.md).
+Ball tracking has moved to [OpenFoosball-Analytics](https://github.com/christianfreystein/OpenFoosball-Analytics). After running detection here to produce a JSON detections file, use the Analytics repo's offline tracker.
 
 ---
 
@@ -94,7 +91,6 @@ OpenFoosball-Dataset/
 ├── configs/
 │   ├── dataset/           # DatasetArchitect recipe YAMLs
 │   ├── inference/         # YOLO inference configs (images & video)
-│   ├── tracking/          # Offline tracking configs
 │   └── training/          # YOLO training configs with augmentations
 ├── data/                  # Datasets (gitignored)
 │   ├── raw/               # Raw annotated datasets
@@ -107,14 +103,12 @@ OpenFoosball-Dataset/
 │   ├── io/                # Video I/O utilities
 │   ├── pipelines/         # Inference pipelines (images & video)
 │   ├── preprocessing/     # Cropping (fixed margin, playing field YOLO)
-│   ├── tracking/          # Offline ball tracker with Kalman filter
 │   └── config_utils.py    # YAML → dataclass config loader
 ├── scripts/               # Entry-point scripts
 │   ├── download_raw_dataset.py
 │   ├── run_dataset_architect.py
 │   ├── run_yolo_images_inference.py
 │   ├── run_yolo_video_inference.py
-│   ├── run_offline_tracking_visualization.py
 │   ├── train_yolo_object_detection.py
 │   └── visualize_annotations.py
 ├── weights/               # Model weight files (gitignored)
@@ -134,7 +128,6 @@ OpenFoosball-Dataset/
 | [Dataset Guide](docs/dataset-guide.md) | Raw data structure, DatasetArchitect pipeline, building custom datasets |
 | [Training](docs/training.md) | Training YOLO models, config anatomy, augmentations |
 | [Inference](docs/inference.md) | Running detection on images and videos, crop modes |
-| [Tracking](docs/tracking.md) | Offline ball tracking, Kalman filter parameters, output format |
 
 ### Reference Documents
 
@@ -155,6 +148,8 @@ Foosball is a fast-paced game where the ball can move at extreme speeds and play
 - Additional annotated data to grow the dataset
 - Synthetic data generation (from a companion project)
 - More model architectures and training recipes
+
+> For tracking and analytics roadmap, see [OpenFoosball-Analytics](https://github.com/christianfreystein/OpenFoosball-Analytics).
 
 ---
 

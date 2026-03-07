@@ -1,4 +1,4 @@
-input_dir: C:/Users/chris/repositories/OpenFoosball-Dataset/data/processed/OpenFoosball-Balls-Test-playing_field_yolo_v3/images/train
+input_dir: C:/Users/chris/repositories/OpenFoosball-Dataset/data/processed/OpenFoosball-Balls-Test-playing_field_yolo_v3/images/val 
 output_dir: C:/Users/chris/repositories/OpenFoosball-Dataset/data/processed/OpenFoosball-Balls-Test-playing_field_yolo_v3/output_images_train
 yolo_model_path: weights/yolov26n_40_epochs.pt
 prediction_confidence: 0.75

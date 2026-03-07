@@ -1,5 +1,5 @@
 mode: train
-data: C:\Users\chris\repositories\OpenFoosball-Dataset\data\processed\OpenFoosball-Balls-Test-playing_field_yolo_v4_bigger_playing_field\data.yaml
+data: C:\Users\chris\repositories\OpenFoosball-Dataset\data\processed\OpenFoosball-Balls-Yolo\data.yaml
 model: C:\Users\chris\repositories\OpenFoosball-Dataset\weights\yolov26n_40_epochs.pt
 imgsz: 640
 batch: -1

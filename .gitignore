@@ -12,3 +12,7 @@ __pycache__/
 *.pyc
 *.pyo
 *.egg-info/
+
+# Environment
+Open-Foosball/
+ffmpeg-imageio-test/
